@@ -1,0 +1,4 @@
+{ "name": "caso-auth-api", "version": "1.0.0", "description": "Servicio web de registro e inicio de sesión - GA7-220501096-AA5-EV01",
+  "main": "server.js", "scripts": { "start": "node server.js", "test": "newman run postman/coleccion_auth.json" },
+  "author": "Iván Gerardo Rodríguez Bustamante", "license": "MIT",
+  "dependencies": { "bcryptjs": "^3.0.0", "express": "^5.1.0" } }
