@@ -1,0 +1,315 @@
+{
+  "info": {
+    "name": "API Autenticación – GA7-220501096-AA5",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pruebas del servicio de registro e inicio de sesión · Iván Rodríguez"
+  },
+  "item": [
+    {
+      "name": "1. Salud del servicio",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/salud",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "salud"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 200', () => pm.response.to.have.status(200));",
+              "pm.test('Servicio activo', () => pm.expect(pm.response.json().ok).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Registro exitoso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/registro",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"ivan.rodriguez\",\n  \"contrasena\": \"Sena2026*\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 201', () => pm.response.to.have.status(201));",
+              "pm.test('Mensaje: registrado', () => pm.expect(pm.response.json().mensaje).to.include('registrado'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Registro repetido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/registro",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"ivan.rodriguez\",\n  \"contrasena\": \"Sena2026*\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 409', () => pm.response.to.have.status(409));",
+              "pm.test('Mensaje: ya está registrado', () => pm.expect(pm.response.json().mensaje).to.include('ya está registrado'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Registro con contraseña corta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/registro",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"laura.perez\",\n  \"contrasena\": \"123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 400', () => pm.response.to.have.status(400));",
+              "pm.test('Mensaje: mínimo 8', () => pm.expect(pm.response.json().mensaje).to.include('mínimo 8'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Login correcto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"ivan.rodriguez\",\n  \"contrasena\": \"Sena2026*\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 200', () => pm.response.to.have.status(200));",
+              "pm.test('Mensaje: Autenticación satisfactoria', () => pm.expect(pm.response.json().mensaje).to.include('Autenticación satisfactoria'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Login con contraseña errada",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"ivan.rodriguez\",\n  \"contrasena\": \"Otra2026*\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 401', () => pm.response.to.have.status(401));",
+              "pm.test('Mensaje: Error en la autenticación', () => pm.expect(pm.response.json().mensaje).to.include('Error en la autenticación'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Login con usuario inexistente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"no.existe\",\n  \"contrasena\": \"Sena2026*\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 401', () => pm.response.to.have.status(401));",
+              "pm.test('Mensaje: Error en la autenticación', () => pm.expect(pm.response.json().mensaje).to.include('Error en la autenticación'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Login sin datos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 400', () => pm.response.to.have.status(400));",
+              "pm.test('Mensaje: Debe enviar', () => pm.expect(pm.response.json().mensaje).to.include('Debe enviar'));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
