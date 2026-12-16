@@ -1,16 +1,29 @@
-# Servicio web de registro e inicio de sesión (caso)
-Evidencia **GA7-220501096-AA5-EV01** · Iván Gerardo Rodríguez Bustamante · ADSO 3186596
+# Servicio de Autenticación — Evidencia SENA
 
-## Cómo ejecutarlo
+Servicio formativo de registro e inicio de sesión desarrollado para la evidencia GA7-220501096-AA5-EV01.
+
+## Tecnologías
+
+Node.js, Express, SQLite y bcryptjs.
+
+## Ejecución
+
 ```bash
 npm install
-npm start        # http://localhost:3000
+npm start
+npm test
 ```
-## Endpoints
-| Método | Ruta | Cuerpo (JSON) | Respuesta correcta | Errores |
-|---|---|---|---|---|
-| POST | /api/registro | `{"usuario":"ivan.rodriguez","contrasena":"Sena2026*"}` | 201 Usuario registrado | 400 datos inválidos · 409 usuario repetido |
-| POST | /api/login | `{"usuario":"ivan.rodriguez","contrasena":"Sena2026*"}` | 200 Autenticación satisfactoria | 400 faltan datos · 401 Error en la autenticación |
-| GET | /api/salud | — | 200 servicio activo | — |
 
-Tecnologías: Node.js 22, Express 5, SQLite (node:sqlite), bcryptjs.
+El servicio inicia en `http://localhost:3000`.
+
+## Estado
+
+Proyecto formativo terminado. Incluye colección de Postman y resultado de pruebas.
+
+## Seguridad
+
+Las contraseñas se almacenan mediante bcrypt. Los datos SQLite son locales al entorno de ejecución y no deben contener información real de usuarios.
+
+## Autoría
+
+Iván Gerardo Rodríguez Bustamante · SENA ADSO ficha 3186596
